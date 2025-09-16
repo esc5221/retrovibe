@@ -1,0 +1,60 @@
+# AI 세션 분석 시스템 설정
+
+# LLM 제공자 설정
+llm:
+  default: gemini
+  providers:
+    gemini:
+      command: "gemini -y -p"
+      description: "Google Gemini (권장)"
+    claude:
+      command: "claude"
+      description: "Anthropic Claude"
+    gpt4:
+      command: "gpt4"
+      description: "OpenAI GPT-4"
+    gpt3:
+      command: "gpt3"
+      description: "OpenAI GPT-3.5"
+
+# 데이터 소스 설정
+sources:
+  claude:
+    enabled: true
+    path: "~/.claude/projects"
+    description: "Claude CLI 세션"
+
+  cursor:
+    enabled: false
+    path: "~/.cursor/conversations"
+    description: "Cursor AI 대화"
+
+  codex:
+    enabled: false
+    path: "~/.codex/history"
+    description: "GitHub Codex 세션"
+
+# 경로 설정
+paths:
+  data: "./data"
+  prompts: "./prompts"
+  analysis: "./data/analysis"
+
+# 수집 설정
+collection:
+  auto_collect: true
+  max_session_hours: 12  # 12시간 이상 지속된 세션은 분할
+  text_truncate_length: 800
+  include_tools: true
+
+# 분석 설정
+analysis:
+  default_template: "daily_report"
+  auto_analyze: false
+  save_results: true
+
+# 자동화 설정
+automation:
+  enabled: false
+  schedule: "0 0 * * *"  # 매일 자정 (cron 형식)
+  auto_llm: "gemini"
